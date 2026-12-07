@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/edlsh/omp-cua/compare/v0.4.1...v0.4.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* guide embedded form input through indexed controls ([b4d4c7d](https://github.com/edlsh/omp-cua/commit/b4d4c7df17796a860ad12fb1d6fe12a3700de674))
+
 ## [0.4.1](https://github.com/edlsh/omp-cua/compare/v0.4.0...v0.4.1) (2026-11-28)
 
 
