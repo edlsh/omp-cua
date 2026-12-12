@@ -1,6 +1,6 @@
 # omp-cua
 
-Native macOS desktop control for OMP agents, backed by the [cua-driver](https://github.com/trycua/cua) `CuaDriver.app` daemon through its SDK (`@trycua/cua-driver` 0.64.2). Input goes to the target window in the background, so the agent does not take over your mouse or focus.
+Native macOS desktop control for OMP agents, backed by the [cua-driver](https://github.com/trycua/cua) `CuaDriver.app` daemon through the SDK pinned by `@edlsh/cua-core`. Input goes to the target window in the background, so the agent does not take over your mouse or focus.
 
 This package was renamed from `omp-desktop` and is published on npm as `@edlsh/omp-cua`. The tools, the `/desktop` command, the `desktop` skill, and the exported `createDesktopExtension` are unchanged. A plugin linked under the old name must be linked again.
 
@@ -25,7 +25,9 @@ cua-driver ends sessions after 5 idle minutes (this conversation's label and the
 
 ## Setup
 
-Requires `CuaDriver.app` 0.64 in `/Applications` (installer: `/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"`; update an installed one with `cua-driver update --apply`). The first desktop call starts the daemon (`open -n -g -a CuaDriver --args serve`) when it is not running, and fails with `driver_unavailable` rather than falling back to an in-process runtime. Accessibility and Screen Recording are granted to `CuaDriver.app`, not to the app that launches OMP: run `cua-driver permissions grant` once and approve both. Until then calls fail with `permissions_pending`. Check with `desktop_observe action=permissions` or `/desktop`.
+Requires OMP 18.1.16 through 19.x. Install `CuaDriver.app` in `/Applications` with `/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"`. If `/desktop` reports that the daemon is older than the SDK, run `cua-driver update --apply`.
+
+The first desktop call starts the daemon with `open -n -g -a CuaDriver --args serve` if needed. If startup fails, the call returns `driver_unavailable`. Run `cua-driver permissions grant` once and grant `CuaDriver.app` Accessibility and Screen Recording permissions. Until then calls fail with `permissions_pending`. Check with `desktop_observe action=permissions` or `/desktop`.
 
 The SDK's Node addon connects to the daemon's socket. Load the extension one of two ways, never both (duplicate tools):
 
