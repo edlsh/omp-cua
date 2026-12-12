@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3](https://github.com/edlsh/omp-cua/compare/v0.4.2...v0.4.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** require cua-core 0.2.3 for stable desktop targets and secure input redaction ([aeac2d1](https://github.com/edlsh/omp-cua/commit/aeac2d1df04455110cda03ff26285ef1af0aeef8))
+
 ## [0.4.2](https://github.com/edlsh/omp-cua/compare/v0.4.1...v0.4.2) (2026-12-07)
 
 
