@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/edlsh/omp-cua/compare/v0.4.3...v0.5.0) (2026-12-27)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires CuaDriver.app 0.87. from_zoom is no longer accepted on click and drag steps.
+
+### Features
+
+* support CUA driver 0.87 ([982bdbd](https://github.com/edlsh/omp-cua/commit/982bdbd4669cab7ebbbbd7034c7f0fbf3734c654))
+
 ## [0.4.3](https://github.com/edlsh/omp-cua/compare/v0.4.2...v0.4.3) (2026-12-12)
 
 
